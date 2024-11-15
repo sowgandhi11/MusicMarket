@@ -52,27 +52,27 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
         fractionalOwnershipContracts[songId] = address(fractionalToken);
     }
 
-    /**
-     * @dev Redeem the NFT by burning fractional shares.
-     * @param tokenId Token ID to redeem.
-     */
-    function redeem(uint256 tokenId) external nonReentrant {
-        address fractionalContract = fractionalOwnershipContracts[tokenId];
-        require(fractionalContract != address(0), "Not fractionalized");
+    // /**
+    //  * @dev Redeem the NFT by burning fractional shares.
+    //  * @param tokenId Token ID to redeem.
+    //  */
+    // function redeem(uint256 tokenId) external nonReentrant {
+    //     address fractionalContract = fractionalOwnershipContracts[tokenId];
+    //     require(fractionalContract != address(0), "Not fractionalized");
 
-        Fractional fractionalToken = Fractional(fractionalContract);
+    //     Fractional fractionalToken = Fractional(fractionalContract);
 
-        uint256 userBalance = fractionalToken.balanceOf(msg.sender);
-        uint256 totalSupply = fractionalToken.totalSupply();
+    //     uint256 userBalance = fractionalToken.balanceOf(msg.sender);
+    //     uint256 totalSupply = fractionalToken.totalSupply();
 
-        require(userBalance == totalSupply, "Caller does not own all shares");
+    //     require(userBalance == totalSupply, "Caller does not own all shares");
 
-        // Burn all shares and transfer NFT back
-        fractionalToken.burn(msg.sender, totalSupply);
-        _transfer(address(this), msg.sender, tokenId);
+    //     // Burn all shares and transfer NFT back
+    //     fractionalToken.burn(msg.sender, totalSupply);
+    //     _transfer(address(this), msg.sender, tokenId);
 
-        // Clear fractional ownership tracking
-        fractionalOwnershipContracts[tokenId] = address(0);
-    }
+    //     // Clear fractional ownership tracking
+    //     fractionalOwnershipContracts[tokenId] = address(0);
+    // }
 }
 
