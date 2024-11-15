@@ -1,7 +1,4 @@
-Using NAME_TBD
-
-
-# Deploying a Contract to Hardhat Local Node
+# Deploying an Album Contract to Hardhat Local Node
 
 ## Step 1: Start the Hardhat Node
 
