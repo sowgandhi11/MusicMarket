@@ -16,13 +16,15 @@
   },
   "homepage": "https://github.com/sowgandhi11/tbd#readme",
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "hardhat": "^2.16.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
     "@openzeppelin/contracts": "^4.9.3",
-    "dotenv": "^16.1.4"
+    "chai": "^4.5.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.15"
   },
   "dependencies": {
-    "ethers": "^6.13.4"
+    "ethers": "^5.7.2"
   },
   "keywords": [],
   "description": ""

@@ -21,7 +21,7 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
      * @dev Mint a new ERC721 Song token.
      * @param songId Song ID to mint.
      */
-    function mintSong(address to, uint256 songId) external onlySongOwner(songId) {
+    function mintSong(address to, uint256 songId) external {
         _mint(to, songId);
     }
 
