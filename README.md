@@ -1,7 +1,4 @@
-Using NAME_TBD
-
-
-# Deploying a Contract to Hardhat Local Node
+# Deploying an Album Contract to Hardhat Local Node
 
 ## Step 1: Start the Hardhat Node
 
@@ -12,7 +9,7 @@ npx hardhat node
 ```
 
 This will launch a local Ethereum blockchain with predefined accounts and private keys. The output will look something like this:
-
+```bash
 Accounts
 ========
 0x5FbDB2315678afecb367f032d93F642f64180aa3 (1000 ETH)
@@ -21,7 +18,7 @@ Private Keys
 ==================
 0x8ffcac88264f02a23b95219e4d96bc3c59c3d2e98f2857b09b59c0dc3b3d7cd1
 ...
-
+```
 ## Step 2: Deploy the contract
 Run the deployment script and target the local Hardhat network:
 
