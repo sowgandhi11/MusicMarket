@@ -12,17 +12,17 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
 
     constructor(string memory albumName_, string memory albumSymbol_ ) ERC721(albumName_, albumSymbol_) {}
 
-    modifier onlyTokenOwner(uint256 tokenId) {
-        require(msg.sender == ownerOf(tokenId), "Caller is not the owner");
+    modifier onlySongOwner(uint256 songId) {
+        require(msg.sender == ownerOf(songId), "Caller is not the owner");
         _;
     }
 
     /**
      * @dev Mint a new ERC721 Song token.
-     * @param tokenId Token ID to mint.
+     * @param songId Song ID to mint.
      */
-    function mintSong(address to, uint256 tokenId) external onlyTokenOwner(tokenId) {
-        _mint(to, tokenId);
+    function mintSong(address to, uint256 songId) external onlySongOwner(songId) {
+        _mint(to, songId);
     }
 
     /**
@@ -32,8 +32,8 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
      * @param songId Song ID to fractionalize.
      * @param totalShares Total number of fractional shares to create.
      */
-    function fractionalizeSong(string songName, string songSymbol, uint256 songId, uint256 totalShares) external nonReentrant onlyTokenOwner(tokenId){
-        require(fractionalOwnershipContracts[tokenId] == address(0), "Already fractionalized");
+    function fractionalizeSong(string calldata songName, string calldata songSymbol, uint256 songId, uint256 totalShares) external nonReentrant onlySongOwner(songId){
+        require(fractionalOwnershipContracts[songId] == address(0), "Already fractionalized");
 
         // Deploy the Fractional ERC20 contract for fractional ownership
         Fractional fractionalToken = new Fractional(
@@ -46,10 +46,10 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
         ); 
 
         // Transfer the NFT to the fractional token contract
-        _transfer(msg.sender, address(fractionalToken), tokenId);
+        _transfer(msg.sender, address(fractionalToken), songId);
 
         // Track the fractional ownership contract
-        fractionalOwnershipContracts[tokenId] = address(fractionalToken);
+        fractionalOwnershipContracts[songId] = address(fractionalToken);
     }
 
     /**
