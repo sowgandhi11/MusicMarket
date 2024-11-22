@@ -1,78 +1,54 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
-import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import "./Fractional.sol";
+import "./SongShares.sol";
 
-contract Album is ERC721, Ownable, ReentrancyGuard {
+contract Album is ERC721URIStorage, ReentrancyGuard {
+    uint256 public nextTokenId; // Tracks the next song's token ID
+    mapping(uint256 => address) public songToShares; // Maps song NFT to its fractional shares contract
 
-    mapping(uint256 => address) public fractionalOwnershipContracts;     // Mapping to track fractional ownership contracts for each token
+    event SongMinted(uint256 indexed tokenId, address indexed owner, string metadataURI);
+    event SharesCreated(uint256 indexed tokenId, address indexed shareTokenAddress, uint256 totalShares);
 
-    constructor(string memory albumName_, string memory albumSymbol_ ) ERC721(albumName_, albumSymbol_) {}
+    constructor(string memory albumName, string memory albumSymbol)
+        ERC721(albumName, albumSymbol)
+    {}
 
-    modifier onlySongOwner(uint256 songId) {
-        require(msg.sender == ownerOf(songId), "Caller is not the owner");
-        _;
+    // Mint a new song NFT in the album
+    function mintSong(string memory metadataURI) external {
+        uint256 tokenId = nextTokenId;
+        nextTokenId++;
+        _mint(msg.sender, tokenId);
+        _setTokenURI(tokenId, metadataURI);
+
+        emit SongMinted(tokenId, msg.sender, metadataURI);
     }
 
-    /**
-     * @dev Mint a new ERC721 Song token.
-     * @param songId Song ID to mint.
-     */
-    function mintSong(address to, uint256 songId) external {
-        _mint(to, songId);
+    // Create fractional shares for a song
+    function createFractionalShares(
+        uint256 tokenId,
+        string memory name,
+        string memory symbol,
+        uint256 totalShares
+    ) external nonReentrant {
+        require(_exists(tokenId), "Token ID does not exist");
+        require(ownerOf(tokenId) == msg.sender, "Caller is not the owner of the song");
+        require(songToShares[tokenId] == address(0), "Shares already created for this song");
+
+        // Create a new SongShares contract for the song
+        SongShares shares = new SongShares(name, symbol);
+        shares.mint(msg.sender, totalShares);
+
+        // Map the song to its fractional shares contract
+        songToShares[tokenId] = address(shares);
+
+        emit SharesCreated(tokenId, address(shares), totalShares);
     }
 
-    /**
-     * @dev Lock an ERC721 Song NFT and create an ERC20 contract for fractional ownership of the song NFT.
-     * @param songName Song name to fractionalize.
-     * @param songSymbol Song symbol to fractionalize.
-     * @param songId Song ID to fractionalize.
-     * @param totalShares Total number of fractional shares to create.
-     */
-    function fractionalizeSong(string calldata songName, string calldata songSymbol, uint256 songId, uint256 totalShares) external nonReentrant onlySongOwner(songId){
-        require(fractionalOwnershipContracts[songId] == address(0), "Already fractionalized");
-
-        // Deploy the Fractional ERC20 contract for fractional ownership
-        Fractional fractionalToken = new Fractional(
-            address(this), // Album contract address
-            songId, // Song Token ID
-            string(abi.encodePacked(songName, Strings.toString(songId))),
-            string(abi.encodePacked(songSymbol, Strings.toString(songId))),
-            totalShares,
-            msg.sender
-        ); 
-
-        // Transfer the NFT to the fractional token contract
-        _transfer(msg.sender, address(fractionalToken), songId);
-
-        // Track the fractional ownership contract
-        fractionalOwnershipContracts[songId] = address(fractionalToken);
+    // Get the fractional shares contract for a song
+    function getFractionalShares(uint256 tokenId) external view returns (address) {
+        return songToShares[tokenId];
     }
-
-    // /**
-    //  * @dev Redeem the NFT by burning fractional shares.
-    //  * @param tokenId Token ID to redeem.
-    //  */
-    // function redeem(uint256 tokenId) external nonReentrant {
-    //     address fractionalContract = fractionalOwnershipContracts[tokenId];
-    //     require(fractionalContract != address(0), "Not fractionalized");
-
-    //     Fractional fractionalToken = Fractional(fractionalContract);
-
-    //     uint256 userBalance = fractionalToken.balanceOf(msg.sender);
-    //     uint256 totalSupply = fractionalToken.totalSupply();
-
-    //     require(userBalance == totalSupply, "Caller does not own all shares");
-
-    //     // Burn all shares and transfer NFT back
-    //     fractionalToken.burn(msg.sender, totalSupply);
-    //     _transfer(address(this), msg.sender, tokenId);
-
-    //     // Clear fractional ownership tracking
-    //     fractionalOwnershipContracts[tokenId] = address(0);
-    // }
 }
-
