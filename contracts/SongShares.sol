@@ -10,4 +10,8 @@ contract SongShares is ERC20, Ownable {
     function mint(address to, uint256 amount) external onlyOwner {
         _mint(to, amount);
     }
+
+    //todo: what kind of transfer
+    //todo: what is an ipo
+    
 }
