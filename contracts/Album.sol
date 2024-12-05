@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
-import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
 import "./SongShares.sol";
 
-contract Album is ERC721URIStorage, ReentrancyGuard {
+contract Album is ERC721URIStorage {
     uint256 private nextTokenId; // Tracks the next song's token ID
     mapping(uint256 => address) private songToShares; // Maps song NFT to its fractional shares contract
     mapping(uint256 => Song) private songMapping; // Maps tokenId to its name & symbol
@@ -39,7 +38,7 @@ contract Album is ERC721URIStorage, ReentrancyGuard {
     function createFractionalShares(
         uint256 tokenId,
         uint256 totalShares
-    ) external nonReentrant {
+    ) external {
         // require(_exists(tokenId), "Token ID does not exist"); todo fix
         require(ownerOf(tokenId) == msg.sender, "Caller is not the owner of the song");
         require(songToShares[tokenId] == address(0), "Shares already created for this song");
@@ -47,7 +46,7 @@ contract Album is ERC721URIStorage, ReentrancyGuard {
         // Create a new SongShares contract for the song
         string memory name = songMapping[tokenId].name;
         string memory symbol = songMapping[tokenId].symbol;
-        SongShares shares = new SongShares(name, symbol);
+        SongShares shares = new SongShares(name, symbol, address(this));
         shares.mint(msg.sender, totalShares); //todo: who should shares go to 
 
         // Map the song to its fractional shares contract
