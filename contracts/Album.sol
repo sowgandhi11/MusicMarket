@@ -2,9 +2,10 @@
 pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "./SongShares.sol";
 
-contract Album is ERC721URIStorage {
+contract Album is ERC721URIStorage, ReentrancyGuard {
     uint256 private nextTokenId; // Tracks the next song's token ID
     mapping(uint256 => address) private songToShares; // Maps song NFT to its fractional shares contract
     mapping(uint256 => Song) private songMapping; // Maps tokenId to its name & symbol
@@ -19,7 +20,7 @@ contract Album is ERC721URIStorage {
     event SharesCreated(uint256 indexed tokenId, address indexed shareTokenAddress, uint256 totalShares);
 
     constructor(string memory albumName, string memory albumSymbol)
-        ERC721(albumName, albumSymbol)
+    ERC721(albumName, albumSymbol)
     {}
 
     // Mint a new song NFT in the album
@@ -41,7 +42,7 @@ contract Album is ERC721URIStorage {
     function createFractionalShares(
         uint256 tokenId,
         uint256 totalShares
-    ) external {
+    ) external nonReentrant {
         // require(_exists(tokenId), "Token ID does not exist"); todo fix
         require(ownerOf(tokenId) == msg.sender, "Caller is not the owner of the song");
         require(songToShares[tokenId] == address(0), "Shares already created for this song");
