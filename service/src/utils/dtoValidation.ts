@@ -1,8 +1,11 @@
 import { validate } from 'class-validator';
 import { plainToClass } from 'class-transformer';
 
-export const validateOrThrow = async <T>(dtoClass: new () => T, payload: object): Promise<void> => {
-  const dtoInstance = plainToClass(dtoClass, payload);
+export const validateOrThrow = async <T extends object>(
+  dtoClass: new () => T, // dtoClass is a class constructor
+  payload: object
+): Promise<void> => {
+  const dtoInstance = plainToClass(dtoClass, payload); // Convert payload to DTO class instance
   const errors = await validate(dtoInstance);
 
   if (errors.length > 0) {
