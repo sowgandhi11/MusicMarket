@@ -11,17 +11,35 @@ import Album from './entities/album.entity';
 // Load environment variables
 dotenv.config();
 
+// Validate required environment variables
+const requiredEnvVars = [
+  'DB_TYPE',
+  'DB_HOST',
+  'DB_PORT',
+  'DB_USERNAME',
+  'DB_PASSWORD',
+  'DB_NAME',
+  'PORT',
+];
+
+requiredEnvVars.forEach((key) => {
+  if (!process.env[key]) {
+    console.error(`Error: Missing required environment variable ${key}`);
+    process.exit(1); // Exit with error code
+  }
+});
+
 // Create TypeORM DataSource
 export const AppDataSource = new DataSource({
-  type: process.env.DB_TYPE as 'postgres',
+  type: process.env.DB_TYPE as 'postgres', // Specify the type if it's known
   host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || '5432', 10),
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   synchronize: process.env.DB_SYNCHRONIZE === 'true', // Converts string to boolean
-  logging: process.env.DB_LOGGING === 'true',
-  entities: [Artist, Album], 
+  logging: process.env.DB_LOGGING === 'true', // Converts string to boolean
+  entities: [Artist, Album], // Add all entity classes
   migrations: ['src/migrations/**/*.ts'], // Path to migrations
   subscribers: ['src/subscribers/**/*.ts'], // Path to subscribers
 });
@@ -39,16 +57,11 @@ app.use('/artists', artistRoutes);
 app.use(errorHandler);
 
 // Initialize database connection and start server
+
 AppDataSource.initialize()
   .then(() => {
-    console.log('Database connected successfully');
-
-    // Start the server
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
+    console.log('Database initialized');
   })
   .catch((error) => {
-    console.error('Database connection error:', error);
+    console.error('Error during Data Source initialization', error);
   });
