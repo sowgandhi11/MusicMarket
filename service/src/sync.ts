@@ -1,36 +1,56 @@
-// Note: standalone script for one-time database setup.
-
-import sequelize from './config/db';
+import 'reflect-metadata';
+import { DataSource } from 'typeorm';
 import Artist from './entities/artist.entity';
 import Album from './entities/album.entity';
 
+// Configure and initialize the TypeORM DataSource
+const AppDataSource = new DataSource({
+  type: 'postgres', // Update with your database type
+  host: 'localhost',
+  port: 5432,
+  username: 'your_db_username',
+  password: 'your_db_password',
+  database: 'your_db_name',
+  synchronize: true, // Use with caution in production
+  logging: false,
+  entities: [Artist, Album],
+});
+
 (async () => {
   try {
-    // Synchronize database schema
-    await sequelize.sync({ alter: true }); // Use {force: true} for a clean slate
-    console.log('Database synchronized successfully.');
+    // Initialize the data source
+    await AppDataSource.initialize();
+    console.log('Database connected and initialized successfully.');
+
+    // Get repositories
+    const artistRepository = AppDataSource.getRepository(Artist);
+    const albumRepository = AppDataSource.getRepository(Album);
 
     // Example: Create an Artist
-    const artist = await Artist.create({
+    const artist = artistRepository.create({
       name: 'Taylor Swift',
       walletAddress: '0x123456789abcdef',
     });
+    await artistRepository.save(artist);
 
     // Example: Create an Album
-    const album = await Album.create({
+    const album = albumRepository.create({
       name: 'Evermore',
       symbol: 'EVR',
-      artistId: artist.id,
+      artist: artist, // Assuming a Many-to-One relationship with Artist
       metadataURI: 'https://example.com/evermore-metadata',
     });
+    await albumRepository.save(album);
 
     console.log('Artist and Album created:', {
-      artist: artist.toJSON(),
-      album: album.toJSON(),
+      artist,
+      album,
     });
   } catch (error) {
-    console.error('Error syncing the database:', error);
+    console.error('Error during database setup:', error);
   } finally {
-    await sequelize.close();
+    // Close the data source
+    await AppDataSource.destroy();
+    console.log('Database connection closed.');
   }
 })();

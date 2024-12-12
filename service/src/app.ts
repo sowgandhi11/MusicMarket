@@ -39,9 +39,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME,
   synchronize: process.env.DB_SYNCHRONIZE === 'true', // Converts string to boolean
   logging: process.env.DB_LOGGING === 'true', // Converts string to boolean
-  entities: [Artist, Album], // Add all entity classes
-  migrations: ['src/migrations/**/*.ts'], // Path to migrations
-  subscribers: ['src/subscribers/**/*.ts'], // Path to subscribers
+  entities: [Artist, Album] // Add all entity classes
 });
 
 const app = express();
