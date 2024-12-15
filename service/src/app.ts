@@ -9,7 +9,7 @@ import Artist from './entities/artist.entity';
 import Album from './entities/album.entity';
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ path: './postgres.env' });
 
 // Validate required environment variables
 const requiredEnvVars = [
@@ -37,7 +37,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  synchronize: process.env.DB_SYNCHRONIZE === 'true', // Converts string to boolean
+  synchronize: process.env.DB_SYNCHRONIZE === 'false', // Converts string to boolean
   logging: process.env.DB_LOGGING === 'true', // Converts string to boolean
   entities: [Artist, Album] // Add all entity classes
 });
@@ -59,7 +59,13 @@ app.use(errorHandler);
 AppDataSource.initialize()
   .then(() => {
     console.log('Database initialized');
+    // Start server only after database is ready
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+      console.log(`Server running on port ${port}`);
+    });
   })
   .catch((error) => {
     console.error('Error during Data Source initialization', error);
+    process.exit(1); // Exit process on initialization failure
   });
