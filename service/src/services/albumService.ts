@@ -6,6 +6,7 @@ import ArtistService from './artistService';
 import Album from '../entities/album.entity';
 import Artist from '../entities/artist.entity';
 import { HttpError } from '../utils/errorHandler';
+import { DeployAlbumDto } from '../dtos/deployAlbum.dto';
 
 // Initialize repositories
 let albumRepository: Repository<Album>;
@@ -38,23 +39,21 @@ class AlbumService {
    * @returns The created album entity.
    */
     static async handleAlbumDeployment(
-        transactionHash: string,
-        name: string,
-        symbol: string,
-        signerAddress: string
+        data: DeployAlbumDto
     ): Promise<Album> {
+        const transactionHash = data.transactionHash;
+        const name = data.name;
+        const signerAddress = data.signerAddress;
+        const symbol = data.symbol;
         try {
             console.log('Waiting for transaction to be mined:', transactionHash);
-
             const receipt = await provider.waitForTransaction(transactionHash);
             if (!receipt) {
                 throw new Error(`Transaction receipt not found for hash: ${transactionHash}`);
             }
-
             if (!receipt.contractAddress) {
                 throw new Error('Contract address not found in transaction receipt');
             }
-
             console.log('Contract deployed at address:', receipt.contractAddress);
 
             const artist = await ArtistService.verifyArtist(signerAddress);

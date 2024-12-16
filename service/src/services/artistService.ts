@@ -2,6 +2,8 @@ import { HttpError } from '../utils/errorHandler';
 import { AppDataSource } from '../app';
 import { Repository } from 'typeorm';
 import Artist from '../entities/artist.entity';
+import { CreateArtistDto } from '../dtos/createArtist.dto';
+import { UpdateArtistDto } from '../dtos/updateArtist.dto';
 
 // Declare artistRepository with proper type
 let artistRepository: Repository<Artist>;
@@ -41,7 +43,7 @@ class ArtistService {
       throw new HttpError(500, 'Failed to verify artist');
     }
   }
-  
+
   static async getAllArtists(): Promise<Artist[]> {
     return await artistRepository.find();
   }
@@ -52,7 +54,7 @@ class ArtistService {
       console.log('Id: %d is not a number', id);
       throw new HttpError(400, 'Invalid artist ID');
     }
-    const artist = await artistRepository.findOneBy({ id: artistId }); // Pass an object with the key `id`
+    const artist = await artistRepository.findOneBy({ id: artistId }); 
     if (!artist) {
       console.log('Artist not found');
       throw new HttpError(404, 'Artist not found');
@@ -60,15 +62,25 @@ class ArtistService {
     return artist;
   }
 
-  static async createArtist(data: Partial<Artist>): Promise<Artist> { // Specify type for `data`
+  static async createArtist(data: CreateArtistDto): Promise<Artist> { 
     const newArtist = artistRepository.create(data); // Create doesn't save, so call save explicitly
     return await artistRepository.save(newArtist);
   }
 
-  static async updateArtist(id: string, data: Partial<Artist>): Promise<Artist> { // Use `Partial<Artist>` for data
-    const artist = await this.getArtistById(id);
-    await artistRepository.update(artist.id, data); // `update` requires ID and partial data
-    return await this.getArtistById(id); // Return the updated artist after saving
+  static async updateArtist(id: string, data: UpdateArtistDto): Promise<Artist> { 
+    const artistId = parseInt(id);
+    if (isNaN(artistId)) {
+      throw new HttpError(404, 'Invalid artist Id in query param');
+    }
+    const artist = await artistRepository.findOneBy({ id:artistId });
+    if (!artist) {
+      throw new HttpError(404, `Artist with ID ${artistId} not found`);
+    }
+    const updatedArtist = await artistRepository.update(artist.id, data); // `update` requires ID and partial data
+    if (!updatedArtist) {
+      throw new HttpError(500, `Failed to fetch updated artist with ID ${artistId}`);
+    }
+    return await this.getArtistById(id);
   }
 }
 
