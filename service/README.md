@@ -164,9 +164,14 @@ http://localhost:3000
     ```json
     {
      "id": 1,
-     "name": "My Album",
+     "name": "Album Name",
      "symbol": "ALB",
-     "contractAddress": "0xabcdef123456..."
+     "contractAddress": "0x123456789abcdef",
+     "artist": {
+       "id": 1,
+       "name": "Artist Name",
+       "walletAddress": "0xabcdef123456789"
+     }
     }
     ```
 
