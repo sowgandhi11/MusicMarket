@@ -136,7 +136,7 @@ http://localhost:3000
 
  #### **Albums**
 
-- **GET** `/contract-details`
+- **GET** `/contract-details?signerAddress=0x123456789abcdef`
   - Fetch contract details.
   - Provides ABI and bytecode to the frontend.
   - **Response Body:**
@@ -156,7 +156,8 @@ http://localhost:3000
     {
      "transactionHash": "0x123456...",
      "name": "My Album",
-     "symbol": "ALB"
+     "symbol": "ALB",
+     "signerAddress": "0x123456..."
     }
     ```
   - **Response Body:**
