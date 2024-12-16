@@ -134,6 +134,41 @@ http://localhost:3000
     }
     ```
 
+ #### **Albums**
+
+- **GET** `/contract-details`
+  - Fetch contract details.
+  - Provides ABI and bytecode to the frontend.
+  - **Response Body:**
+    ```json
+    {
+     "abi": [...],
+     "bytecode": "0x60806040..."
+    }
+    ```
+
+
+- **POST** `/deploy-album`
+  - Create a new album.
+  - Handle album deployment and create a database entry
+  - **Request Body:**
+    ```json
+    {
+     "transactionHash": "0x123456...",
+     "name": "My Album",
+     "symbol": "ALB"
+    }
+    ```
+ - **Response Body:**
+    ```json
+    {
+     "id": 1,
+     "name": "My Album",
+     "symbol": "ALB",
+     "contractAddress": "0xabcdef123456..."
+    }
+    ```
+
 ---
 
 
