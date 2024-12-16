@@ -159,7 +159,7 @@ http://localhost:3000
      "symbol": "ALB"
     }
     ```
- - **Response Body:**
+  - **Response Body:**
     ```json
     {
      "id": 1,
