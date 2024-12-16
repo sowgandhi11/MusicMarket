@@ -2,11 +2,15 @@ import { ethers } from 'ethers';
 import { loadAbi } from '../utils/loadAbi';
 import { AppDataSource } from '../app';
 import { Repository } from 'typeorm';
+import ArtistService from './artistService';
 import Album from '../entities/album.entity';
+import Artist from '../entities/artist.entity';
 import { HttpError } from '../utils/errorHandler';
 
 // Initialize repositories
 let albumRepository: Repository<Album>;
+let artistRepository: Repository<Artist>;
+
 (async () => {
   try {
     if (!AppDataSource.isInitialized) {
@@ -14,9 +18,10 @@ let albumRepository: Repository<Album>;
       await AppDataSource.initialize();
     }
     albumRepository = AppDataSource.getRepository(Album);
-    console.log('Album repository initialized successfully');
+    artistRepository = AppDataSource.getRepository(Artist);
+    console.log('Repositories initialized successfully');
   } catch (error) {
-    console.error('Error initializing repository:', error);
+    console.error('Error initializing repositories:', error);
     process.exit(1);
   }
 })();
@@ -25,34 +30,46 @@ const provider = new ethers.JsonRpcProvider(process.env.BLOCKCHAIN_RPC_URL);
 
 class AlbumService {
     /**
-     * Monitor the transaction and create album in the database once confirmed.
-     * @param transactionHash - The transaction hash of the album deployment.
-     * @param name - Album name.
-     * @param symbol - Album symbol.
-     * @returns The created album entity.
-     */
-    static async handleAlbumDeployment(transactionHash: string, name: string, symbol: string): Promise<Album> {
+   * Handle album deployment, monitor transaction, and persist album in the database.
+   * @param transactionHash - The transaction hash of the album deployment.
+   * @param name - Album name.
+   * @param symbol - Album symbol.
+   * @param signerAddress - The signer's wallet address.
+   * @returns The created album entity.
+   */
+    static async handleAlbumDeployment(
+        transactionHash: string,
+        name: string,
+        symbol: string,
+        signerAddress: string
+    ): Promise<Album> {
         try {
             console.log('Waiting for transaction to be mined:', transactionHash);
-            const receipt = await provider.waitForTransaction(transactionHash);
 
+            const receipt = await provider.waitForTransaction(transactionHash);
             if (!receipt) {
                 throw new Error(`Transaction receipt not found for hash: ${transactionHash}`);
             }
+
             if (!receipt.contractAddress) {
                 throw new Error('Contract address not found in transaction receipt');
             }
 
             console.log('Contract deployed at address:', receipt.contractAddress);
-            console.log('Creating the album in the database');
+
+            const artist = await ArtistService.verifyArtist(signerAddress);
+            console.log('Artist verified:', artist);
+
             const newAlbum = albumRepository.create({
                 name,
                 symbol,
                 contractAddress: receipt.contractAddress,
+                artist,
             });
 
             await albumRepository.save(newAlbum);
             console.log('Album saved in the database:', newAlbum);
+
             return newAlbum;
         } catch (error) {
             console.error('Error handling album deployment:', error);
@@ -64,16 +81,21 @@ class AlbumService {
      * Get ABI and Bytecode of the Album contract
      * @returns An object containing the ABI and bytecode
      */
-    static getContractDetails(): { abi: any; bytecode: string } {
+    static async getContractDetails(signerAddress: string): Promise<{ abi: any; bytecode: string }> {
         try {
+            // Verify the artist exists
+            const artist = await ArtistService.verifyArtist(signerAddress);
+            console.log('Artist verified:', artist);
+
+            // Load contract details
             const contractName = 'Album';
             const { abi, bytecode } = loadAbi(contractName);
             return { abi, bytecode };
         } catch (error) {
-            console.error('Error loading contract details:', error);
-            throw new Error('Failed to load contract details');
+            console.error('Error loading contract details or verifying artist:', error);
+            throw new Error('Failed to load contract details or verify artist');
         }
-    }
+      }
 }
 
 export default AlbumService;

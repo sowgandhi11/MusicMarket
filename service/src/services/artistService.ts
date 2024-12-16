@@ -22,6 +22,26 @@ let artistRepository: Repository<Artist>;
 })();
 
 class ArtistService {
+
+  /**
+   * Verify the existence of an artist by their wallet address
+   * @param signerAddress - The wallet address of the artist
+   * @returns The artist entity if found
+   * @throws HttpError if the artist is not found
+   */
+  static async verifyArtist(signerAddress: string): Promise<Artist> {
+    try {
+      const artist = await artistRepository.findOneBy({ walletAddress: signerAddress });
+      if (!artist) {
+        throw new HttpError(404, `Artist not found for wallet address: ${signerAddress}`);
+      }
+      return artist;
+    } catch (error) {
+      console.error('Error verifying artist:', error);
+      throw new HttpError(500, 'Failed to verify artist');
+    }
+  }
+  
   static async getAllArtists(): Promise<Artist[]> {
     return await artistRepository.find();
   }
