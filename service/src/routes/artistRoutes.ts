@@ -4,9 +4,9 @@ import ArtistController from '../controller/artistController';
 const artistRoutes: Router = Router();
 
 // Define routes and attach controller methods
-artistRoutes.get('/', ArtistController.getAllArtists);
-artistRoutes.get('/:id', ArtistController.getArtistById);
-artistRoutes.post('/', ArtistController.createArtist);
-artistRoutes.put('/:id', ArtistController.updateArtist);
+artistRoutes.get('/artists', ArtistController.getAllArtists);
+artistRoutes.get('/artists/:id', ArtistController.getArtistById);
+artistRoutes.post('/artists', ArtistController.createArtist);
+artistRoutes.put('/artists/:id', ArtistController.updateArtist);
 
 export default artistRoutes;
