@@ -50,12 +50,14 @@ Create a `.env` file in the root directory of the project and configure the foll
 DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
-DB_USERNAME=your_db_username
-DB_PASSWORD=your_db_password
-DB_NAME=your_db_name
+DB_USERNAME=your-username
+DB_PASSWORD=your-password
+DB_NAME=your-database
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
+ALBUM_ADDRESS=0x123
+BLOCKCHAIN_RPC_URL=
 ```
 
 - Replace `your_db_username`, `your_db_password`, and `your_db_name` with your actual database credentials.
