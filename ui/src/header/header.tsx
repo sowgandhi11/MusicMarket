@@ -5,14 +5,14 @@ import NavDropdown from 'react-bootstrap/NavDropdown';
 
 function Header() {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary" fixed="top">
-        <Navbar.Brand className="ps-3" href="#home">Ryans Jams</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
+    <Navbar expand="lg" className="bg-black" fixed="top">
+        <Navbar.Brand className="ps-3 text-light" href="#home">Ryans Jams</Navbar.Brand>
+        <Navbar.Toggle />
+        <Navbar.Collapse>
           <Nav className="me-auto">
-            <Nav.Link href="#explore">Explore</Nav.Link>
-            <Nav.Link href="#trade">Trade</Nav.Link>
-            <Nav.Link href="#listen">Listen</Nav.Link>
+            <Nav.Link className="text-light" href="#explore">Explore</Nav.Link>
+            <Nav.Link className="text-light" href="#trade">Trade</Nav.Link>
+            <Nav.Link className="text-light" href="#listen">Listen</Nav.Link>
           </Nav>
         </Navbar.Collapse>
     </Navbar>
