@@ -79,7 +79,7 @@ docker run --name tbdatabase \
 docker cp ./database/01_create_tables.sql tbdatabase:/01_create_tables.sql
 docker cp ./database/insert_data.sql tbdatabase:/insert_data.sql
 docker cp ./database/drop_tables.sql tbdatabase:/drop_tables.sql
-docker exec -it tbdatabase psql -U myuser -d tbdatabase -f /insert_data.sql
+docker exec -it tbdatabase psql -U my_user -d tbdatabase -f /insert_data.sql
 ```
 
 2. Run the application directly using TypeScript:
