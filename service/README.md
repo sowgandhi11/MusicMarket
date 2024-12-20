@@ -50,9 +50,9 @@ Create a `.env` file in the root directory of the project and configure the foll
 DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
-DB_USERNAME=your-username
-DB_PASSWORD=your-password
-DB_NAME=your-database
+DB_USERNAME=myuser
+DB_PASSWORD=mypassword
+DB_NAME=tbdatabase
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
