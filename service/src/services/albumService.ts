@@ -1,6 +1,6 @@
 import { ethers } from 'ethers';
 import { loadAbi } from '../utils/loadAbi';
-import { AppDataSource } from '../app';
+import { AppDataSource } from '../datasource';
 import { Repository } from 'typeorm';
 import ArtistService from './artistService';
 import Album from '../entities/album.entity';
