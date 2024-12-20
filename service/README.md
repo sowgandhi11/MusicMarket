@@ -1,6 +1,4 @@
-# Project Name
 
-A brief description of your project, such as "A RESTful API built with Express, TypeScript, and TypeORM for managing artists and albums."
 
 ---
 
