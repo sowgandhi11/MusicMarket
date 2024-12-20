@@ -19,6 +19,7 @@ Make sure you have the following installed on your system:
 - [Node.js](https://nodejs.org/) (v16 or later recommended)
 - [PostgreSQL](https://www.postgresql.org/) (or another supported database if configured)
 - [npm](https://www.npmjs.com/) (comes with Node.js) or [yarn](https://yarnpkg.com/)
+- [Typescript](https://www.typescriptlang.org/download/)
 
 ---
 
