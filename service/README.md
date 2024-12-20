@@ -50,9 +50,9 @@ Create a `.env` file in the root directory of the project and configure the foll
 DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
-DB_USERNAME=your_db_username
-DB_PASSWORD=your_db_password
-DB_NAME=your_db_name
+DB_USERNAME=your-username
+DB_PASSWORD=your-password
+DB_NAME=your-database
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
@@ -145,6 +145,47 @@ http://localhost:3000
     ```json
     {
       "name": "Updated Name"
+    }
+    ```
+
+ #### **Albums**
+
+- **GET** `/contract-details?signerAddress=0x123456789abcdef`
+  - Fetch contract details.
+  - Provides ABI and bytecode to the frontend.
+  - **Response Body:**
+    ```json
+    {
+     "abi": [...],
+     "bytecode": "0x60806040..."
+    }
+    ```
+
+
+- **POST** `/deploy-album`
+  - Create a new album.
+  - Handle album deployment and create a database entry
+  - **Request Body:**
+    ```json
+    {
+     "transactionHash": "0x123456...",
+     "name": "My Album",
+     "symbol": "ALB",
+     "signerAddress": "0x123456..."
+    }
+    ```
+  - **Response Body:**
+    ```json
+    {
+     "id": 1,
+     "name": "Album Name",
+     "symbol": "ALB",
+     "contractAddress": "0x123456789abcdef",
+     "artist": {
+       "id": 1,
+       "name": "Artist Name",
+       "walletAddress": "0xabcdef123456789"
+     }
     }
     ```
 
