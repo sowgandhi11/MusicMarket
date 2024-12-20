@@ -8,8 +8,7 @@
 - [Environment Variables](#environment-variables)
 - [Running the Service](#running-the-service)
 - [API Endpoints](#api-endpoints)
-- [Contributing](#contributing)
-- [License](#license)
+
 
 ---
 
