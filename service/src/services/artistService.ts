@@ -1,25 +1,28 @@
 import { HttpError } from '../utils/errorHandler';
-import { AppDataSource } from '../app';
+import { AppDataSource } from '../datasource';
 import { Repository } from 'typeorm';
 import Artist from '../entities/artist.entity';
 import { CreateArtistDto } from '../dtos/createArtist.dto';
 import { UpdateArtistDto } from '../dtos/updateArtist.dto';
+import dotenv from 'dotenv';
+dotenv.config();
 
-// Declare artistRepository with proper type
 let artistRepository: Repository<Artist>;
 
 // Initialize artistRepository after AppDataSource is initialized
 (async () => {
   try {
+    console.log('Testing database connection...');
     if (!AppDataSource.isInitialized) {
       console.log('Initializing AppDataSource...');
       await AppDataSource.initialize();
+      console.log('Database connection initialized');
     }
     artistRepository = AppDataSource.getRepository(Artist);
     console.log('Artist repository initialized successfully');
+    console.log('Connection successful');
   } catch (error) {
-    console.error('Error initializing artistRepository:', error);
-    process.exit(1); // Exit if initialization fails
+    console.error('Connection failed:', error);
   }
 })();
 
