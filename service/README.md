@@ -50,9 +50,9 @@ Create a `.env` file in the root directory of the project and configure the foll
 DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
-DB_USERNAME=your-username
-DB_PASSWORD=your-password
-DB_NAME=your-database
+DB_USERNAME=myuser
+DB_PASSWORD=mypassword
+DB_NAME=tbdatabase
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
@@ -66,7 +66,23 @@ PORT=3000
 
 ### Development Mode
 
-Run the application directly using TypeScript:
+1. Run the docker postgres container:
+
+```bash
+docker pull postgres
+docker run --name tbdatabase \
+  -e POSTGRES_DB=tbdatabase \
+  -e POSTGRES_USER=my_user \
+  -e POSTGRES_PASSWORD=my_password \
+  -p 5432:5432 \
+  -d postgres
+docker cp ./database/01_create_tables.sql tbdatabase:/01_create_tables.sql
+docker cp ./database/insert_data.sql tbdatabase:/insert_data.sql
+docker cp ./database/drop_tables.sql tbdatabase:/drop_tables.sql
+docker exec -it tbdatabase psql -U my_user -d tbdatabase -f /insert_data.sql
+```
+
+2. Run the application directly using TypeScript:
 
 ```bash
 npx ts-node src/app.ts

@@ -3,6 +3,7 @@ import ArtistService from '../services/artistService';
 import { CreateArtistDto } from '../dtos/createArtist.dto';
 import { validateOrThrow } from '../utils/dtoValidation';
 import { UpdateArtistDto } from '../dtos/updateArtist.dto';
+
 class ArtistController {
   static async getAllArtists(req: Request, res: Response, next: NextFunction) {
     try {

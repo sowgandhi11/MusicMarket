@@ -9,11 +9,11 @@ export default class Artist {
   @Column()
   name!: string;
 
-  @Column()
+  @Column({ name: 'wallet_address' })
   walletAddress!: string;
 
-  @Column({ nullable: true })
-  profilePicture?: string;
+//   @Column({ nullable: true })
+//   profilePicture?: string;
 
   @OneToMany(() => Album, (album) => album.artist)
   albums!: Album[];
