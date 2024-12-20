@@ -56,8 +56,6 @@ DB_NAME=your-database
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
-ALBUM_ADDRESS=0x123
-BLOCKCHAIN_RPC_URL=
 ```
 
 - Replace `your_db_username`, `your_db_password`, and `your_db_name` with your actual database credentials.
