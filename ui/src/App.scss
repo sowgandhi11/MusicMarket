@@ -1,0 +1,19 @@
+@import '~bootstrap/scss/bootstrap';
+
+.ombre-background {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, black 50%, #33157A);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: sans-serif;
+}
+
+.cust-btn {
+  background-color: #5616EA !important;
+  border-color: #5616EA !important;
+  color: white;
+  width: fit-content !important;
+}
