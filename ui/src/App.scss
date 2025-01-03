@@ -11,9 +11,34 @@
   font-family: sans-serif;
 }
 
+.justify {
+  justify-items: center;
+}
+
+/* Custom Button Style */
 .cust-btn {
   background-color: #5616EA !important;
   border-color: #5616EA !important;
   color: white;
   width: fit-content !important;
+  padding: 12px 30px;  /* Adjust padding for button size */
+  border-radius: 30px;  /* Make the button more oval */
+  border: none;  /* Remove button border */
+  text-align: center;
+  display: inline-block;  /* Ensure it aligns properly with text */
+}
+
+/* Remove the underline and customize the Link */
+.link-no-underline {
+  color: white;  /* Make link text white (or match button text color) */
+  text-decoration: none;  /* Remove underline */
+  font-weight: bold;  /* Optional: Make the link text bold */
+  display: inline-block;  /* Make it behave like a block for padding */
+  width: 100%;  /* Optional: Ensure full width of button */
+  text-align: center;  /* Ensure text is centered inside the button */
+}
+
+.link-no-underline:hover {
+  text-decoration: none;  /* Keep no underline even on hover */
+  opacity: 0.8;  /* Optional: Add hover effect */
 }
