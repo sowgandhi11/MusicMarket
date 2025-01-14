@@ -8,7 +8,7 @@ interface Ethereum {
   removeListener?: (event: string, callback: (...args: any[]) => void) => void;
 }
 
-const AlbumOnboarding: React.FC = () => {
+const Metamask: React.FC = () => {
   const [account, setAccount] = useState<string | null>(null);
   const [provider, setProvider] = useState<BrowserProvider | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -53,4 +53,4 @@ const AlbumOnboarding: React.FC = () => {
   );
 };
 
-export default AlbumOnboarding;
+export default Metamask;
