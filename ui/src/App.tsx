@@ -2,6 +2,7 @@ import React from 'react';
 import logo from './logo.svg';
 import Header from './header/header';
 import Button from 'react-bootstrap/Button';
+import AlbumOnboarding from './pages/AlbumOnboarding';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <div>Listen.</div>
           <div>Invest.</div>
           <div>Earn.</div>
+          <AlbumOnboarding />
         </div>
         <div className=''>
           <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" fill="currentColor" className="bi bi-cpu" viewBox="0 0 16 16">

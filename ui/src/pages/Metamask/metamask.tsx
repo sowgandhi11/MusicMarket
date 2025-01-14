@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import { BrowserProvider, Eip1193Provider } from 'ethers'; // Correct import for ethers.js v6
-import { Link } from 'react-router-dom';
-import './Navbar.css';
+import { BrowserProvider, Eip1193Provider } from 'ethers'; 
 
-// Define Ethereum type locally
 interface Ethereum {
   isMetaMask?: boolean;
   request?: (args: { method: string; params?: any[] }) => Promise<any>;
@@ -47,9 +44,7 @@ const AlbumOnboarding: React.FC = () => {
         <h1>Album Onboarding</h1>
       </div>
       <div className="navbar-links">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <button onClick={connectWallet} className="navbar-button">
+        <button onClick={connectWallet} >
           {account ? `Connected: ${account.slice(0, 6)}...${account.slice(-4)}` : "Connect Wallet"}
         </button>
       </div>
