@@ -1,7 +1,8 @@
 import React from 'react';
-import logo from './logo.svg';
-import Header from './header/header';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import Header from './header/header'; 
 import Button from 'react-bootstrap/Button';
+<<<<<<< HEAD
 import AlbumOnboarding from './pages/AlbumOnboarding';
 
 function App() {
@@ -27,9 +28,32 @@ function App() {
           <div>Introducing an application that lets you invest directly in the artists you love, using blockchain technology. Support your favorite musicians and earn as they grow.</div>
           <div><Button className='cust-btn'>Learn More</Button></div>
         </div>
+=======
+import './App.scss';  // Assuming you have a custom stylesheet
+
+// Pages
+import HomePage from './pages/Homepage';
+import ExplorePage from './pages/ExplorePage';
+import TradePage from './pages/TradePage';
+import ListenPage from './pages/ListenPage';
+
+function App() {
+  return (
+    <Router>
+      <div className="ombre-background pt-5">
+        <Header />
+        <div className="content">
+        <Routes>
+          {/* Define the routes for the pages */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/trade" element={<TradePage />} />
+          <Route path="/listen" element={<ListenPage />} />
+        </Routes>
+>>>>>>> e5e933a961fa67921187096df7c1cea895f7647e
       </div>
       </div>
-    </div>
+    </Router>
   );
 }
 
