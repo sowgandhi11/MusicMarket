@@ -10,20 +10,21 @@ import ExplorePage from './pages/ExplorePage';
 import TradePage from './pages/TradePage';
 import ListenPage from './pages/ListenPage';
 
+
 function App() {
   return (
     <Router>
       <div className="ombre-background pt-5">
         <Header />
         <div className="content">
-        <Routes>
-          {/* Define the routes for the pages */}
-          <Route path="/" element={<HomePage />} />
-          <Route path="/explore" element={<ExplorePage />} />
-          <Route path="/trade" element={<TradePage />} />
-          <Route path="/listen" element={<ListenPage />} />
-        </Routes>
-      </div>
+          <Routes>
+            {/* Define the routes for the pages */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/trade" element={<TradePage />} />
+            <Route path="/listen" element={<ListenPage />} />
+          </Routes>
+        </div>
       </div>
     </Router>
   );
