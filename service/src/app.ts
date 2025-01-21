@@ -8,8 +8,7 @@ import { errorHandler } from './utils/errorHandler';
 import Artist from './entities/artist.entity';
 import Album from './entities/album.entity';
 
-// Load environment variables
-dotenv.config({ path: './postgres.env' });
+// Environment variables loaded from docker compose
 
 // Validate required environment variables
 const requiredEnvVars = [
