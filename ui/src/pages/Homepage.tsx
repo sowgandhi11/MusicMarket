@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 
 function HomePage() {
   return (
-    <div className='justify'>
+    <div className='justify pt-5'>
           <div className='w-100 d-flex align-items-baseline justify-content-center'>
             <div className='pe-3 h1'>
               <div>Listen.</div>
