@@ -37,8 +37,7 @@ const AppDataSource = new DataSource({
     const album = albumRepository.create({
       name: 'Evermore',
       symbol: 'EVR',
-      artist: artist, // Assuming a Many-to-One relationship with Artist
-      metadataURI: 'https://example.com/evermore-metadata',
+      artist: artist // Assuming a Many-to-One relationship with Artist
     });
     await albumRepository.save(album);
 

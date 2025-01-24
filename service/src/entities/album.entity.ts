@@ -12,11 +12,11 @@ export default class Album {
   @Column()
   symbol!: string;
 
-  @Column()
-  metadataURI!: string;
-
   @ManyToOne(() => Artist, (artist) => artist.albums, { onDelete: 'CASCADE' })
   artist!: Artist;
+
+  @Column({ nullable: true })
+  contractAddress?: string;
 
   @Column({ default: () => 'CURRENT_TIMESTAMP' })
   createdDate!: Date;

@@ -1,6 +1,4 @@
-# Project Name
 
-A brief description of your project, such as "A RESTful API built with Express, TypeScript, and TypeORM for managing artists and albums."
 
 ---
 
@@ -10,8 +8,7 @@ A brief description of your project, such as "A RESTful API built with Express, 
 - [Environment Variables](#environment-variables)
 - [Running the Service](#running-the-service)
 - [API Endpoints](#api-endpoints)
-- [Contributing](#contributing)
-- [License](#license)
+
 
 ---
 
@@ -22,6 +19,7 @@ Make sure you have the following installed on your system:
 - [Node.js](https://nodejs.org/) (v16 or later recommended)
 - [PostgreSQL](https://www.postgresql.org/) (or another supported database if configured)
 - [npm](https://www.npmjs.com/) (comes with Node.js) or [yarn](https://yarnpkg.com/)
+- [Typescript](https://www.typescriptlang.org/download/)
 
 ---
 
@@ -50,9 +48,9 @@ Create a `.env` file in the root directory of the project and configure the foll
 DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
-DB_USERNAME=your_db_username
-DB_PASSWORD=your_db_password
-DB_NAME=your_db_name
+DB_USERNAME=myuser
+DB_PASSWORD=mypassword
+DB_NAME=tbdatabase
 DB_SYNCHRONIZE=true
 DB_LOGGING=false
 PORT=3000
@@ -79,7 +77,7 @@ docker run --name tbdatabase \
 docker cp ./database/01_create_tables.sql tbdatabase:/01_create_tables.sql
 docker cp ./database/insert_data.sql tbdatabase:/insert_data.sql
 docker cp ./database/drop_tables.sql tbdatabase:/drop_tables.sql
-docker exec -it tbdatabase psql -U myuser -d tbdatabase -f /insert_data.sql
+docker exec -it tbdatabase psql -U my_user -d tbdatabase -f /insert_data.sql
 ```
 
 2. Run the application directly using TypeScript:
@@ -145,6 +143,47 @@ http://localhost:3000
     ```json
     {
       "name": "Updated Name"
+    }
+    ```
+
+ #### **Albums**
+
+- **GET** `/contract-details?signerAddress=0x123456789abcdef`
+  - Fetch contract details.
+  - Provides ABI and bytecode to the frontend.
+  - **Response Body:**
+    ```json
+    {
+     "abi": [...],
+     "bytecode": "0x60806040..."
+    }
+    ```
+
+
+- **POST** `/deploy-album`
+  - Create a new album.
+  - Handle album deployment and create a database entry
+  - **Request Body:**
+    ```json
+    {
+     "transactionHash": "0x123456...",
+     "name": "My Album",
+     "symbol": "ALB",
+     "signerAddress": "0x123456..."
+    }
+    ```
+  - **Response Body:**
+    ```json
+    {
+     "id": 1,
+     "name": "Album Name",
+     "symbol": "ALB",
+     "contractAddress": "0x123456789abcdef",
+     "artist": {
+       "id": 1,
+       "name": "Artist Name",
+       "walletAddress": "0xabcdef123456789"
+     }
     }
     ```
 
