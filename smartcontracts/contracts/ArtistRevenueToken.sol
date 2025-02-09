@@ -16,11 +16,11 @@ contract ArtistRevenueToken is ERC20, Ownable {
         string memory name, 
         string memory symbol, 
         uint256 initialSupply
-    ) ERC20(name, symbol) Ownable(msg.sender) {  // Pass msg.sender to Ownable
-        _mint(msg.sender, initialSupply * (10 ** decimals()));
+    ) ERC20(name, symbol) Ownable(msg.sender) {  
+        _mint(msg.sender, initialSupply * (10 ** decimals())); 
     }
     
-    // Function to add revenue from NFTs (song, concert, merchandise sales)
+    // Add revenue from NFTs (song, concert, merchandise sales)
     function addRevenue(address source, uint256 amount) external onlyOwner {
         require(amount > 0, "Amount must be greater than zero");
         totalRevenue += amount;
@@ -28,7 +28,7 @@ contract ArtistRevenueToken is ERC20, Ownable {
         emit RevenueAdded(source, amount);
     }
     
-    // Function to distribute revenue to token holders (future implementation)
+    // TODO: Distribute revenue to token holders based on their holdings
     function distributeRevenue() external onlyOwner {
         require(totalSupply() > 0, "No tokens in circulation");
         require(totalRevenue > 0, "No revenue to distribute");
@@ -36,7 +36,7 @@ contract ArtistRevenueToken is ERC20, Ownable {
         uint256 revenuePerToken = totalRevenue / totalSupply();
         emit RevenueDistributed(totalRevenue, totalSupply());
         
-        // Reset revenue (Distribution logic can be implemented with staking or claimable dividends)
+        // Reset revenue after distribution
         totalRevenue = 0;
     }
 }
