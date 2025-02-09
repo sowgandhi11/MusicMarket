@@ -6,6 +6,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 contract ArtistRevenueToken is ERC20, Ownable {
+    
     struct Snapshot {
         uint256 id;
         uint256 totalSupply;
@@ -16,6 +17,7 @@ contract ArtistRevenueToken is ERC20, Ownable {
     uint256 private _currentSnapshotId;
     mapping(uint256 => Snapshot) private _snapshots;
     mapping(address => bool) private _holderExists;
+    mapping(address => uint256) public revenueSources;
     address[] public allTokenHolders;
     mapping(address => mapping(uint256 => bool)) public claimedRevenue;
 
@@ -29,6 +31,12 @@ contract ArtistRevenueToken is ERC20, Ownable {
     {
         _mint(msg.sender, initialSupply * (10 ** decimals()));
         _addHolder(msg.sender);
+    }
+
+    function addRevenue(address source) external payable onlyOwner {
+        require(msg.value > 0, "Revenue must be greater than zero");
+        revenueSources[source] += msg.value;
+        emit RevenueAdded(source, msg.value);
     }
 
     function balanceOfAt(address account, uint256 snapshotId) public view returns (uint256) {
