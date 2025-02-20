@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
-contract RevenueCollector {
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+
+contract RevenueCollector is ReentrancyGuard {
     address payable public revenueTokenContract;
     address public owner;
 
@@ -18,7 +20,7 @@ contract RevenueCollector {
         owner = msg.sender;
     }
 
-    receive() external payable {
+    receive() external payable nonReentrantg{
         require(msg.value > 0, "Must send revenue");
         emit RevenueReceived(msg.sender, msg.value);
 
