@@ -3,6 +3,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import artistRoutes from './routes/artistRoutes';
+import usdcRoutes from './routes/usdcRoutes';
 import { errorHandler } from './utils/errorHandler';
 import { initializeDatabase } from './datasource';
 
@@ -34,6 +35,7 @@ app.use(express.json());
 
 // Routes
 app.use('/artists', artistRoutes);
+app.use('/token', usdcRoutes);
 
 // Error-handling middleware
 app.use(errorHandler);
