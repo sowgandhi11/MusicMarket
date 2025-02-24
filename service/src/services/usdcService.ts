@@ -1,35 +1,44 @@
 import { ethers } from 'ethers';
+import { usdcContract } from '../config/providers';
+import { formatUnits } from '@ethersproject/units';  // Explicitly import the utility
 
-// Public Ethereum RPC (Alchemy Free Endpoint)
-const provider = new ethers.JsonRpcProvider('https://eth-mainnet.alchemyapi.io/v2/demo');
-
-// USDC Contract Address (Ethereum Mainnet)
-const USDC_ADDRESS = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eb48';
-
-// Minimal ERC-20 ABI for Read Functions
-const USDC_ABI = [
-    'function name() view returns (string)',
-    'function symbol() view returns (string)',
-    'function decimals() view returns (uint8)',
-    'function totalSupply() view returns (uint256)',
-    'function balanceOf(address owner) view returns (uint256)'
-];
-
-// Create Contract Instance
-const usdcContract = new ethers.Contract(USDC_ADDRESS, USDC_ABI, provider);
-
-// Function to Fetch Data
-export const fetchUSDCBalance = async (req: Request<{ address: string }>, res: Response) => {
-    const { address } = req.params;
-
-    if (!address) {
-        return res.status(400).json({ error: 'Wallet address is required' });
-    }
-
+export const getUSDCDetails = async () => {
     try {
-        const balance = await getUSDCBalance(address);
-        res.json(balance);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
+        const name = await usdcContract.name();
+        const symbol = await usdcContract.symbol();
+        const decimals = await usdcContract.decimals();
+        const totalSupply = await usdcContract.totalSupply();
+
+        return {
+            name,
+            symbol,
+            decimals,
+            totalSupply: formatUnits(totalSupply, decimals),  // Use formatUnits from @ethersproject/units
+            totalSupplyString: totalSupply.toString(),  // Convert BigInt to string for serialization
+        };
+    } catch (error) {
+        console.error('Error fetching USDC details:', error);
+        throw new Error('Failed to fetch USDC details');
+    }
+};
+
+export const getUSDCBalance = async (walletAddress: string) => {
+    try {
+        // Ensure the address is checksummed correctly
+        const checksummedAddress = ethers.getAddress(walletAddress);
+
+        // Log the checksummed address to verify it's correct
+        console.log(`Checksummed address: ${checksummedAddress}`);
+
+        const balance = await usdcContract.balanceOf(checksummedAddress);
+        const decimals = await usdcContract.decimals();
+
+        return {
+            walletAddress: checksummedAddress,
+            balance: formatUnits(balance, decimals),  // Use formatUnits here too
+        };
+    } catch (error) {
+        console.error('Error fetching USDC balance:', error);
+        throw new Error('Failed to fetch USDC balance');
     }
 };

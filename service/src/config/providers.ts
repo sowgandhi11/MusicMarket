@@ -1,5 +1,5 @@
 import { ethers } from 'ethers';
-import { provider } from '../utils/provider';
+import { provider } from '../web3Provider';
 
 const USDC_ADDRESS = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48';
 
@@ -11,7 +11,7 @@ const USDC_ABI = [
     'function balanceOf(address owner) view returns (uint256)'
 ];
 
-const usdcContract = new ethers.Contract(USDC_ADDRESS, USDC_ABI, provider);
+export const usdcContract = new ethers.Contract(USDC_ADDRESS, USDC_ABI, provider);
 
 export const getUSDCDetails = async () => {
     try {

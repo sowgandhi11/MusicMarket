@@ -28,6 +28,9 @@ services:
       - DB_SYNCHRONIZE=false
       - DB_LOGGING=false
       - PORT=8080
+      - PRIVATE_KEY=<REPLACE_ME>
+      - RPC_URL=https://eth-mainnet.alchemyapi.io/v2/demo
+
 
   db:
     image: postgres:15
