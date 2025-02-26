@@ -12,9 +12,9 @@ export const getUSDCDetails = async () => {
         return {
             name,
             symbol,
-            decimals,
-            totalSupply: formatUnits(totalSupply, decimals),  // Use formatUnits from @ethersproject/units
-            totalSupplyString: totalSupply.toString(),  // Convert BigInt to string for serialization
+            decimals: Number(decimals),  // Ensure decimals is a number
+            totalSupply: formatUnits(totalSupply, decimals),  // Converts BigInt to readable format
+            totalSupplyRaw: totalSupply.toString(),  // Convert BigInt to string for JSON serialization
         };
     } catch (error) {
         console.error('Error fetching USDC details:', error);
