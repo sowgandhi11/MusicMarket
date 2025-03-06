@@ -1,5 +1,5 @@
 {
-  "name": "name-tbd",
+  "name": "tbd-hardhat",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -20,10 +20,10 @@
     "@openzeppelin/contracts": "^5.2.0",
     "chai": "^4.5.0",
     "dotenv": "^16.4.5",
-    "hardhat": "^2.22.15"
+    "hardhat": "^2.22.19"
   },
   "dependencies": {
-    "ethers": "^6.11.1"
+    "ethers": "^6.13.5"
   },
   "keywords": [],
   "description": ""

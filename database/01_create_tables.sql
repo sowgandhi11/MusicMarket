@@ -3,6 +3,7 @@ CREATE TABLE ARTIST (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     wallet_address VARCHAR(50),
+    token_address VARCHAR(50),
     created_at TIMESTAMP,
     updated_at TIMESTAMP
 );

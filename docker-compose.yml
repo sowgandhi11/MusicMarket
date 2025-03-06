@@ -1,39 +1,9 @@
 version: '3.8'
 
 services:
-  ui:
-    build:
-      context: ./ui
-    ports:
-      - "3000:3000"
-    depends_on:
-      service:
-        condition: service_started
-
-  service:
-    build:
-      context: ./service
-    ports:
-      - "8080:8080"
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      - DB_TYPE=postgres
-      - DB_HOST=db
-      - DB_PORT=5432
-      - DB_USERNAME=myuser
-      - DB_PASSWORD=mypassword
-      - DB_NAME=tbdatabase
-      - DB_SYNCHRONIZE=false
-      - DB_LOGGING=false
-      - PORT=8080
-      - PRIVATE_KEY=<REPLACE_ME>
-      - RPC_URL=https://eth-mainnet.alchemyapi.io/v2/demo
-
-
   db:
     image: postgres:15
+    container_name: postgres_db
     environment:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mypassword
@@ -45,9 +15,66 @@ services:
       - ./database/01_create_tables.sql:/docker-entrypoint-initdb.d/01_create_tables.sql:ro
       - ./database/insert_data.sql:/docker-entrypoint-initdb.d/insert_data.sql:ro
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U myuser -d tbdatabase" ]
+      test: ["CMD-SHELL", "pg_isready -U myuser -d tbdatabase"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  hardhat:
+    build: ./smartcontracts
+    container_name: hardhat_node
+    working_dir: /app
+    volumes:
+      - ./smartcontracts:/app
+      - hardhat_data:/app/hardhat_data  # Shared volume for private key
+    ports:
+      - "8545:8545"
+    command: npx hardhat node
+    restart: unless-stopped  # Ensures Hardhat restarts if it crashes
+
+  service:
+    build:
+      context: ./service
+    container_name: tbd_service
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      hardhat:
+        condition: service_started
+    environment:
+      - DB_TYPE=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USERNAME=myuser
+      - DB_PASSWORD=mypassword
+      - DB_NAME=tbdatabase
+      - DB_SYNCHRONIZE=false
+      - DB_LOGGING=false
+      - PORT=8080
+      - RPC_URL=http://hardhat:8545
+      - CONTRACT_DEPLOYMENT_FILE=/app/deployment/deployment.json
+    volumes:
+      - ./service:/app
+      - ./abis:/app/abis
+      - hardhat_data:/app/hardhat_data
+    command: sh -c "npm run build && node dist/app.js"  # Ensure build is run before start
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+    container_name: tbd_ui
+    ports:
+      - "3000:3000"
+    depends_on:
+      service:
+        condition: service_started
+    volumes:
+      - ./ui:/app
+    restart: unless-stopped
+
 volumes:
   postgres_data:
+  hardhat_data:

@@ -5,6 +5,8 @@ node_modules/
 .env
 *.env
 
+dist/
+
 # Hardhat artifacts and cache
 artifacts/
 cache/

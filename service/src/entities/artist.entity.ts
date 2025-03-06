@@ -12,6 +12,9 @@ export default class Artist {
   @Column({ name: 'wallet_address' })
   walletAddress!: string;
 
+  @Column({ name: 'token_address' })
+  tokenAddress?: string;
+
 //   @Column({ nullable: true })
 //   profilePicture?: string;
 
