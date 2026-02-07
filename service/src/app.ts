@@ -6,7 +6,7 @@ import artistRoutes from './routes/artistRoutes';
 import { errorHandler } from './utils/errorHandler';
 import { initializeDatabase } from './datasource';
 
-dotenv.config();
+// Environment variables loaded from docker compose
 
 // Validate environment variables
 const requiredEnvVars = [
