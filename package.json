@@ -1,6 +1,7 @@
 {
-  "name": "name-tbd",
+  "name": "fractionalized-music-nfts",
   "version": "1.0.0",
+  "description": "Solidity contracts for minting music NFTs and splitting song ownership into tradeable ERC-20 shares.",
   "main": "index.js",
   "scripts": {
     "compile": "hardhat compile",
@@ -10,8 +11,8 @@
     "type": "git",
     "url": "git+https://github.com/sowgandhi11/tbd.git"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "sowgandhi11",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/sowgandhi11/tbd/issues"
   },
@@ -27,6 +28,13 @@
   "dependencies": {
     "ethers": "^5.7.2"
   },
-  "keywords": [],
-  "description": ""
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "nft",
+    "erc721",
+    "erc20",
+    "hardhat",
+    "fractional-ownership"
+  ]
 }
