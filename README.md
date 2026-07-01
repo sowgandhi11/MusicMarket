@@ -84,6 +84,17 @@ The deployed address is printed to the console:
 Album deployed to: 0xYourDeployedContractAddress
 ```
 
+## Deploying to a testnet
+
+Copy `.env.example` to `.env` and fill in a testnet `PRIVATE_KEY` and RPC URL(s),
+then target a configured network — `sepolia` or `baseSepolia`:
+
+```bash
+npx hardhat run scripts/deploy.js --network baseSepolia
+```
+
+`.env` is gitignored; use a throwaway key funded only with testnet ETH.
+
 ## Interacting via the console
 
 ```bash
@@ -117,7 +128,7 @@ console.log(await album.ownerOf(1));
 - A marketplace / buyout mechanism so a majority holder can force-buy remaining
   shares at a set price instead of needing 100% to redeem.
 - Per-song metadata (`tokenURI`) for the song NFTs.
-- Testnet deployment (e.g. Base Sepolia) with verified source.
+- Automated source verification on Basescan/Etherscan in the deploy flow.
 
 ## License
 
