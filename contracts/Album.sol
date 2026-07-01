@@ -52,27 +52,28 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
         fractionalOwnershipContracts[songId] = address(fractionalToken);
     }
 
-    // /**
-    //  * @dev Redeem the NFT by burning fractional shares.
-    //  * @param tokenId Token ID to redeem.
-    //  */
-    // function redeem(uint256 tokenId) external nonReentrant {
-    //     address fractionalContract = fractionalOwnershipContracts[tokenId];
-    //     require(fractionalContract != address(0), "Not fractionalized");
+    /**
+     * @dev Redeem the underlying Song NFT by burning all of its fractional shares.
+     *      The caller must hold 100% of the fractional supply.
+     * @param songId Song ID to redeem.
+     */
+    function redeem(uint256 songId) external nonReentrant {
+        address fractionalContract = fractionalOwnershipContracts[songId];
+        require(fractionalContract != address(0), "Not fractionalized");
 
-    //     Fractional fractionalToken = Fractional(fractionalContract);
+        Fractional fractionalToken = Fractional(fractionalContract);
 
-    //     uint256 userBalance = fractionalToken.balanceOf(msg.sender);
-    //     uint256 totalSupply = fractionalToken.totalSupply();
+        uint256 userBalance = fractionalToken.balanceOf(msg.sender);
+        uint256 totalSupply = fractionalToken.totalSupply();
+        require(userBalance == totalSupply, "Caller does not own all shares");
 
-    //     require(userBalance == totalSupply, "Caller does not own all shares");
+        // Effects: clear tracking before external interactions (checks-effects-interactions).
+        fractionalOwnershipContracts[songId] = address(0);
 
-    //     // Burn all shares and transfer NFT back
-    //     fractionalToken.burn(msg.sender, totalSupply);
-    //     _transfer(address(this), msg.sender, tokenId);
-
-    //     // Clear fractional ownership tracking
-    //     fractionalOwnershipContracts[tokenId] = address(0);
-    // }
+        // Burn all shares, then return the NFT. The NFT is custodied by the
+        // Fractional contract, so it must be the `from` address of the transfer.
+        fractionalToken.burn(msg.sender, totalSupply);
+        _transfer(fractionalContract, msg.sender, songId);
+    }
 }
 
