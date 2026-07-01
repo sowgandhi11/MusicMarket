@@ -10,6 +10,20 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
 
     mapping(uint256 => address) public fractionalOwnershipContracts;     // Mapping to track fractional ownership contracts for each token
 
+    /// @dev Emitted when a new Song NFT is minted.
+    event SongMinted(address indexed to, uint256 indexed songId);
+
+    /// @dev Emitted when a Song NFT is locked and fractionalized into ERC20 shares.
+    event SongFractionalized(
+        uint256 indexed songId,
+        address indexed fractionalContract,
+        address indexed owner,
+        uint256 totalShares
+    );
+
+    /// @dev Emitted when all shares are burned and the underlying Song NFT is redeemed.
+    event SongRedeemed(uint256 indexed songId, address indexed redeemer);
+
     constructor(string memory albumName_, string memory albumSymbol_ ) ERC721(albumName_, albumSymbol_) {}
 
     modifier onlySongOwner(uint256 songId) {
@@ -24,6 +38,7 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
      */
     function mintSong(address to, uint256 songId) external onlyOwner {
         _mint(to, songId);
+        emit SongMinted(to, songId);
     }
 
     /**
@@ -51,6 +66,8 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
 
         // Track the fractional ownership contract
         fractionalOwnershipContracts[songId] = address(fractionalToken);
+
+        emit SongFractionalized(songId, address(fractionalToken), msg.sender, totalShares);
     }
 
     /**
@@ -75,6 +92,8 @@ contract Album is ERC721, Ownable, ReentrancyGuard {
         // Fractional contract, so it must be the `from` address of the transfer.
         fractionalToken.burn(msg.sender, totalSupply);
         _transfer(fractionalContract, msg.sender, songId);
+
+        emit SongRedeemed(songId, msg.sender);
     }
 }
 
